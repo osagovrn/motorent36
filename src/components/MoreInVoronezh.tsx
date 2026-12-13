@@ -7,6 +7,13 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
+    href: "https://vikser.net/",
+    title: "Виксер — слаботочные системы",
+    description:
+      "Видеонаблюдение, СКУД, ОПС · монтаж под ключ · Воронеж",
+    domain: "vikser.net",
+  },
+  {
     href: "https://yvwvy.ru/",
     title: "ОСАГО и КАСКО онлайн",
     description:
@@ -36,7 +43,7 @@ export function MoreInVoronezh() {
     "@type": "ItemList",
     name: "Другие проекты",
     description:
-      "Смежные сервисы тех же владельцев: ОСАГО и КАСКО, склад стройматериалов, перманентный макияж.",
+      "Смежные сервисы тех же владельцев: слаботочные системы, ОСАГО и КАСКО, склад стройматериалов, перманентный макияж.",
     itemListElement: PROJECTS.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -73,7 +80,7 @@ export function MoreInVoronezh() {
           </p>
         </div>
 
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {PROJECTS.map((p) => (
             <li key={p.href}>
               <a
