@@ -7,6 +7,13 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
+    href: "https://greendew.ru/",
+    title: "Greendew — сайты под ключ",
+    description:
+      "Премиальные сайты для бизнеса и экспертов · дизайн, вёрстка, SEO и запуск · Воронеж",
+    domain: "greendew.ru",
+  },
+  {
     href: "https://vikser.net/",
     title: "Виксер — слаботочные системы",
     description:
@@ -43,7 +50,7 @@ export function MoreInVoronezh() {
     "@type": "ItemList",
     name: "Другие проекты",
     description:
-      "Смежные сервисы тех же владельцев: слаботочные системы, ОСАГО и КАСКО, склад стройматериалов, перманентный макияж.",
+      "Смежные сервисы тех же владельцев: сайты под ключ, слаботочные системы, ОСАГО и КАСКО, склад стройматериалов, перманентный макияж.",
     itemListElement: PROJECTS.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,

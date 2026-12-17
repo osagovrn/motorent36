@@ -45,6 +45,11 @@ export const SEO_CONFIG = {
   /** Другие проекты (блок «Ещё в Воронеже») */
   relatedProjects: [
     {
+      href: "https://greendew.ru/",
+      title: "Greendew — сайты под ключ",
+      domain: "greendew.ru",
+    },
+    {
       href: "https://yvwvy.ru/",
       title: "ОСАГО и КАСКО онлайн",
       domain: "yvwvy.ru",
