@@ -48,6 +48,12 @@ export function SiteFooter() {
             <Link href="/faq/" className="focus-ring rounded-sm hover:text-amber-300">
               FAQ
             </Link>
+            <Link href="/catalog/" className="focus-ring rounded-sm hover:text-amber-300">
+              Каталог
+            </Link>
+            <Link href="/kak-vybrat-shlem/" className="focus-ring rounded-sm hover:text-amber-300">
+              Как выбрать шлем
+            </Link>
             <Link href="/offer/" className="focus-ring rounded-sm hover:text-amber-300">
               Оферта
             </Link>
