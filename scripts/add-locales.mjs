@@ -34,6 +34,9 @@ if (!html.includes('hreflang="en"')) {
 if (!html.includes('class="xlang"')) {
   html = html.replace("</body>", `${widget}</body>`);
 }
+if (!html.includes("lang-autoswitch.js")) {
+  html = html.replace("</body>", '<script src="lang-autoswitch.js" defer></script></body>');
+}
 fs.writeFileSync(indexFile, html);
 
 const smFile = path.join(OUT, "sitemap.xml");
