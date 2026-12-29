@@ -20,20 +20,35 @@ function AnchorNav({
   const pathname = usePathname();
 
   function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
-    onNavigate?.();
-    if (pathname !== "/") return;
+    if (pathname !== "/") {
+      onNavigate?.();
+      return;
+    }
     e.preventDefault();
     const el = document.getElementById(hash);
-    if (!el) return;
+    if (!el) {
+      onNavigate?.();
+      return;
+    }
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    el.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "start",
-    });
+    const scroll = () =>
+      el.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
     const path = `${window.location.pathname}${window.location.search}`;
     history.replaceState(null, "", `${path}#${hash}`);
+    // В мобильном меню сначала закрываем его и ждём перерисовку:
+    // пока меню открыто, header выше на его высоту, и scrollIntoView
+    // уводит экран ниже нужного раздела (заголовок уезжает под шапку).
+    if (onNavigate) {
+      onNavigate();
+      requestAnimationFrame(() => requestAnimationFrame(scroll));
+    } else {
+      scroll();
+    }
   }
 
   return (
